@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manichicks</title>
+  <style>
+    body { text-align: center; font-family: sans-serif; color: #0b4a2b; }
+    img { width: 180px; animation: flotte 3s ease-in-out infinite; }
+    @keyframes flotte { 50% { transform: translateY(-14px); } }
+  </style>
+</head>
+<body>
+  <img src="{% static 'img/logo.png' %}" alt="Logo Manichicks">
+  <h1>Manichicks</h1>
+</body>
+</html>

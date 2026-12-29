@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:20px; font-family:sans-serif; background:#f3f8ee; color:#0b4a2b; }
+.carte { width:min(400px,100%); background:#fff; border-radius:18px; padding:32px; text-align:center; box-shadow:0 18px 40px #0b4a2b22; animation:entree .5s ease-out; }
+.carte img { width:72px; }
+form p { text-align:left; }
+label, input { display:block; }
+input { width:100%; padding:12px; margin-top:4px; border:1px solid #c9d8c2; border-radius:10px; font-size:1rem; }
+button { width:100%; padding:14px; border:0; border-radius:40px; background:#14804a; color:#fff; font-weight:700; font-size:1rem; cursor:pointer; }
+.errorlist { color:#b3261e; text-align:left; list-style:none; padding:0; }
+a { color:#14804a; }
+@keyframes entree { from { opacity:0; transform:translateY(24px); } }

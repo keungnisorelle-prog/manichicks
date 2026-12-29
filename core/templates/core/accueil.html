@@ -13,7 +13,14 @@
   <header>
     <a class="marque" href="#"><img src="{% static 'img/logo.png' %}" alt="">Manichicks</a>
     <nav><a href="#etapes">Comment ça marche</a><a href="#fonctions">Fonctionnalités</a><a href="#ecrans">Application</a><a href="#faq">FAQ</a></nav>
-    <a class="bouton petit" href="#poulailler">Voir la démo</a>
+    <div>
+      {% if user.is_authenticated %}
+        <a class="bouton petit" href="{% url 'tableau' %}">Mon espace</a>
+      {% else %}
+        <a class="bouton petit clair" href="{% url 'connexion' %}">Se connecter</a>
+        <a class="bouton petit" href="{% url 'inscription' %}">Créer un compte</a>
+      {% endif %}
+    </div>
   </header>
 
   <main>

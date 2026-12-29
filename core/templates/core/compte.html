@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if creation %}Créer un compte{% else %}Se connecter{% endif %} | Manichicks</title>
+  <link rel="stylesheet" href="{% static 'css/compte.css' %}">
+</head>
+<body>
+  <main class="carte">
+    <a href="{% url 'accueil' %}"><img src="{% static 'img/logo.png' %}" alt="Accueil Manichicks"></a>
+    <h1>{% if creation %}Créer un compte{% else %}Se connecter{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button>{% if creation %}Créer mon compte{% else %}Se connecter{% endif %}</button>
+    </form>
+    {% if creation %}
+      <p>Déjà un compte ? <a href="{% url 'connexion' %}">Se connecter</a></p>
+    {% else %}
+      <p>Pas encore de compte ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
+    {% endif %}
+  </main>
+</body>
+</html>

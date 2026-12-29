@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord | Manichicks</title>
+  <link rel="stylesheet" href="{% static 'css/compte.css' %}">
+</head>
+<body>
+  <main class="carte">
+    <img src="{% static 'img/logo.png' %}" alt="">
+    <h1>Bonjour, {{ user.first_name }} !</h1>
+    <p>Tu es connectée. Le tableau de bord arrive à la prochaine étape.</p>
+    <form method="post" action="{% url 'deconnexion' %}">
+      {% csrf_token %}
+      <button>Se déconnecter</button>
+    </form>
+  </main>
+</body>
+</html>

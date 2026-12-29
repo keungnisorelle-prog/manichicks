@@ -1,6 +1,8 @@
 """Les espaces de l'application : une seule logique pour toutes les pages."""
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
+from django.utils import timezone
+from datetime import timedelta
 from django.forms import DateInput, modelform_factory
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -21,6 +23,50 @@ ESPACES = {
 
 def somme(requete, champ):
     return requete.aggregate(s=Sum(champ))["s"] or 0
+
+
+# sous-titre et rubrique affichés comme sur les maquettes
+TEXTES = {
+    "batiments": ("Exploitation", "Gérez vos bâtiments d’élevage."),
+    "bandes": ("Exploitation", "Gérez les bandes et suivez leur évolution."),
+    "articles": ("Gestion commerciale", "Gérez vos stocks et approvisionnements."),
+    "mouvements": ("Gestion commerciale", "Enregistrez les entrées et les sorties."),
+    "boutiques": ("Gestion commerciale", "Gérez vos points de vente."),
+    "livraisons": ("Gestion commerciale", "Suivez les envois vers les boutiques."),
+    "ventes": ("Gestion commerciale", "Suivez vos ventes et vos recettes."),
+}
+
+
+def etat(article):
+    q = article.quantite
+    if q <= article.seuil / 2:
+        return ("Critique", "rouge")
+    if q <= article.seuil:
+        return ("Faible", "orange")
+    return ("Suffisant", "vert")
+
+
+def cartes(u, nom):
+    """Les 3 ou 4 chiffres clés en haut de chaque page : (titre, valeur, icône, couleur)."""
+    f = {"proprietaire": u}
+    bandes = list(Bande.objects.filter(**f))
+    articles = list(Article.objects.filter(**f))
+    ventes = Vente.objects.filter(**f)
+    if nom in ("batiments", "bandes"):
+        recus = sum(b.effectif for b in bandes)
+        taux = round(100 * sum(b.morts for b in bandes) / recus, 1) if recus else 0
+        return [("Bâtiments", Batiment.objects.filter(**f).count(), "maison", "vert"),
+                ("Bandes", len(bandes), "piles", "jaune"),
+                ("Effectif actuel", sum(b.vivants for b in bandes), "poule", "bleu"),
+                ("Mortalité", f"{taux} %", "alerte", "rouge")]
+    if nom in ("articles", "mouvements"):
+        return [("Articles suivis", len(articles), "boite", "vert"),
+                ("Stocks suffisants", sum(etat(a)[1] == "vert" for a in articles), "piles", "bleu"),
+                ("À surveiller", sum(etat(a)[1] != "vert" for a in articles), "alerte", "jaune")]
+    return [("Boutiques", Boutique.objects.filter(**f).count(), "maison", "vert"),
+            ("Poulets livrés", somme(Livraison.objects.filter(**f), "nombre"), "boite", "bleu"),
+            ("Poulets vendus", somme(ventes, "nombre"), "panier", "jaune"),
+            ("Recettes (FCFA)", somme(ventes, "montant"), "piles", "vert")]
 
 
 def verifier(form, objet):
@@ -67,11 +113,12 @@ def espace(request, nom, pk=None):
     lignes = []
     for o in miens.order_by("-pk"):
         valeurs = [o.get_sens_display() if c == "sens" else getattr(o, c) for c in colonnes]
-        lignes.append((o.pk, valeurs))
+        lignes.append((o.pk, valeurs, etat(o) if nom == "articles" else None))
     entetes = [c.capitalize().replace("Capacite", "Capacité").replace("Quantite", "Quantité")
                .replace("Arrivee", "Arrivée").replace("Unite", "Unité").replace("Sens", "Type") for c in colonnes]
     return render(request, "core/espace.html", {
-        "titre": titre, "nom": nom, "form": form, "entetes": entetes, "lignes": lignes, "edition": pk})
+        "titre": titre, "nom": nom, "rubrique": TEXTES[nom][0], "sous_titre": TEXTES[nom][1],
+        "cartes": cartes(request.user, nom), "ouvert": bool(pk or form.errors), "form": form, "entetes": entetes, "lignes": lignes, "edition": pk})
 
 
 @login_required(login_url="connexion")
@@ -85,12 +132,17 @@ def supprimer(request, nom, pk):
 def tableau(request):
     u = {"proprietaire": request.user}
     ventes = Vente.objects.filter(**u)
-    alertes = [a for a in Article.objects.filter(**u) if a.quantite <= a.seuil]
-    chiffres = [
-        ("Bâtiments", Batiment.objects.filter(**u).count()),
-        ("Poulets vivants", sum(b.vivants for b in Bande.objects.filter(**u))),
-        ("Poulets vendus", somme(ventes, "nombre")),
-        ("Recettes (FCFA)", somme(ventes, "montant")),
-    ]
+    articles = list(Article.objects.filter(**u))
+    bandes = list(Bande.objects.filter(**u))
+    alertes = [a for a in articles if etat(a)[1] != "vert"]
+    niveau = f"{round(100 * (len(articles) - len(alertes)) / len(articles))} %" if articles else "0 %"
+    jours = [timezone.localdate() - timedelta(days=n) for n in range(6, -1, -1)]
+    totaux = [somme(ventes.filter(date=j), "nombre") for j in jours]
+    maxi = max(totaux) or 1
+    barres = [(["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][j.weekday()], t, 100 * t // maxi)
+              for j, t in zip(jours, totaux)]
     return render(request, "core/tableau.html", {
-        "chiffres": chiffres, "alertes": alertes, "ventes": ventes.order_by("-pk")[:5]})
+        "cartes": [("Effectif actuel", sum(b.vivants for b in bandes), "poule", "vert"),
+                   ("Bandes actives", sum(b.vivants > 0 for b in bandes), "piles", "jaune"),
+                   ("Stocks disponibles", niveau, "boite", "bleu")],
+        "barres": barres, "total": sum(totaux), "alertes": alertes, "nb_alertes": len(alertes)})

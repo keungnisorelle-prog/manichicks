@@ -1,26 +1,31 @@
 {% extends "core/base.html" %}
 {% block contenu %}
+<p class="fil"><a href="{% url 'tableau' %}">Accueil</a> › {{ rubrique }} › {{ titre }}</p>
 <h1>{{ titre }}</h1>
-<section class="carte">
-  <h2>{% if edition %}Modifier{% else %}Ajouter{% endif %}</h2>
+<p>{{ sous_titre }}</p>
+{% include "core/cartes.html" %}
+<details class="carte" {% if ouvert %}open{% endif %}>
+  <summary>{% if edition %}Modifier{% else %}+ Ajouter{% endif %}</summary>
   <form method="post" class="saisie">
     {% csrf_token %}{{ form.as_p }}
     <button>Enregistrer</button>
     {% if edition %}<a href="{% url 'espace' nom %}">Annuler</a>{% endif %}
   </form>
-</section>
+</details>
 <section class="carte defile">
+  <h2>Liste : {{ titre|lower }}</h2>
   <table>
-    <tr>{% for e in entetes %}<th>{{ e }}</th>{% endfor %}<th></th></tr>
-    {% for pk, valeurs in lignes %}
-    <tr>
+    <tr>{% for e in entetes %}<th>{{ e }}</th>{% endfor %}{% if nom == "articles" %}<th>Statut</th>{% endif %}<th>Actions</th></tr>
+    {% for pk, valeurs, statut in lignes %}
+    <tr data-ligne>
       {% for v in valeurs %}<td>{{ v }}</td>{% endfor %}
+      {% if statut %}<td><span class="pastille {{ statut.1 }}">{{ statut.0 }}</span></td>{% endif %}
       <td>
         <a href="{% url 'modifier' nom pk %}">Modifier</a>
-        <form method="post" action="{% url 'supprimer' nom pk %}" data-confirmer>{% csrf_token %}<button class="rouge">Supprimer</button></form>
+        <form method="post" action="{% url 'supprimer' nom pk %}" data-confirmer>{% csrf_token %}<button class="pastille rouge">Supprimer</button></form>
       </td>
     </tr>
-    {% empty %}<tr><td colspan="8">Rien pour le moment.</td></tr>{% endfor %}
+    {% empty %}<tr><td colspan="8">Rien pour le moment. Cliquez sur « Ajouter ».</td></tr>{% endfor %}
   </table>
 </section>
 {% endblock %}

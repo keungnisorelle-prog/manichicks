@@ -1,0 +1,6 @@
+<div class="cartes">
+  {% for titre, valeur, icone, couleur in cartes %}
+  <div class="carte kpi"><i class="rond {{ couleur }}"><svg><use href="#{{ icone }}"/></svg></i>
+    <div><span>{{ titre }}</span><strong>{{ valeur }}</strong></div></div>
+  {% endfor %}
+</div>

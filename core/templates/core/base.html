@@ -8,19 +8,38 @@
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body>
+  {% include "core/icones.html" %}
   <aside>
-    <a class="marque" href="{% url 'tableau' %}"><img src="{% static 'img/logo.png' %}" alt="">Manichicks</a>
-    <a href="{% url 'tableau' %}">Tableau de bord</a>
-    <a href="{% url 'espace' 'batiments' %}">Bâtiments</a>
-    <a href="{% url 'espace' 'bandes' %}">Bandes</a>
-    <a href="{% url 'espace' 'articles' %}">Stocks</a>
-    <a href="{% url 'espace' 'mouvements' %}">Mouvements de stock</a>
-    <a href="{% url 'espace' 'boutiques' %}">Boutiques</a>
-    <a href="{% url 'espace' 'livraisons' %}">Livraisons</a>
-    <a href="{% url 'espace' 'ventes' %}">Ventes</a>
-    <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button>Se déconnecter</button></form>
+    <a class="marque" href="{% url 'tableau' %}"><img src="{% static 'img/logo.png' %}" alt="">Manichicks<small>Ma ferme, mon contrôle</small></a>
+    <nav>
+      <a href="{% url 'tableau' %}">Tableau de bord</a>
+      <b>Exploitation</b>
+      <a href="{% url 'espace' 'batiments' %}">Bâtiments</a>
+      <a href="{% url 'espace' 'bandes' %}">Bandes et lots</a>
+      <em>Suivi sanitaire</em>
+      <b>Surveillance connectée</b>
+      <em>Supervision IoT</em><em>Alertes et incidents</em>
+      <b>Gestion commerciale</b>
+      <a href="{% url 'espace' 'articles' %}">Stocks et approvisionnements</a>
+      <a href="{% url 'espace' 'mouvements' %}">Mouvements de stock</a>
+      <a href="{% url 'espace' 'boutiques' %}">Boutiques</a>
+      <a href="{% url 'espace' 'livraisons' %}">Distribution</a>
+      <a href="{% url 'espace' 'ventes' %}">Ventes</a>
+      <b>Pilotage</b>
+      <em>Finances et bilans</em><em>Statistiques et rapports</em>
+    </nav>
+    <div class="collines"></div>
   </aside>
-  <main>{% block contenu %}{% endblock %}</main>
+  <main>
+    <header>
+      <input type="search" id="recherche" placeholder="Rechercher..." aria-label="Rechercher">
+      <a class="cloche" href="{% url 'espace' 'articles' %}" aria-label="Alertes de stock"><svg><use href="#cloche"/></svg>{% if nb_alertes %}<sup>{{ nb_alertes }}</sup>{% endif %}</a>
+      <span class="avatar">{{ user.first_name|slice:":1"|upper }}</span>
+      <span>{{ user.first_name }}</span>
+      <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button class="discret">Se déconnecter</button></form>
+    </header>
+    <div class="page">{% block contenu %}{% endblock %}</div>
+  </main>
   <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>

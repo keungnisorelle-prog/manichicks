@@ -1,18 +1,30 @@
 {% extends "core/base.html" %}
+{% load static %}
 {% block contenu %}
-<h1>Bonjour, {{ user.first_name }} !</h1>
+<div class="banniere">
+  <div><h1>Bonjour, {{ user.first_name }} !</h1><p>Voici un aperçu général de votre exploitation avicole.</p></div>
+  <img src="{% static 'img/poule.jpg' %}" alt="">
+</div>
 <div id="direct">
-  <div class="cartes">
-    {% for titre, valeur in chiffres %}<div class="carte"><span>{{ titre }}</span><strong>{{ valeur }}</strong></div>{% endfor %}
+  {% include "core/cartes.html" %}
+  <div class="duo">
+    <section class="carte">
+      <h2>Ventes des 7 derniers jours</h2>
+      <div class="graphe">
+        {% for jour, n, hauteur in barres %}<div><small>{{ n }}</small><i style="height:{{ hauteur }}%"></i><span>{{ jour }}</span></div>{% endfor %}
+      </div>
+      <p>Total : <strong>{{ total }}</strong> poulet(s)</p>
+    </section>
+    <section class="carte">
+      <h2>Accès rapides</h2>
+      <div class="rapides">
+        <a href="{% url 'espace' 'ventes' %}">Enregistrer une vente</a>
+        <a href="{% url 'espace' 'articles' %}">Gérer les stocks</a>
+        <a href="{% url 'espace' 'bandes' %}">Suivre les bandes</a>
+        <a href="{% url 'espace' 'livraisons' %}">Livrer une boutique</a>
+      </div>
+      {% for a in alertes %}<p class="pastille rouge">Stock bas : {{ a.nom }} ({{ a.quantite }} {{ a.unite }})</p>{% endfor %}
+    </section>
   </div>
-  <section class="carte">
-    <h2>Stocks sous le seuil</h2>
-    {% for a in alertes %}<p class="alerte">{{ a.nom }} : {{ a.quantite }} {{ a.unite }}</p>{% empty %}<p>Aucune alerte.</p>{% endfor %}
-  </section>
-  <section class="carte">
-    <h2>Dernières ventes</h2>
-    {% for v in ventes %}<p>{{ v.date|date:"d/m/Y" }} : {{ v.client }}, {{ v.nombre }} poulet(s), {{ v.montant }} FCFA</p>
-    {% empty %}<p>Aucune vente. <a href="{% url 'espace' 'ventes' %}">Ajouter la première</a></p>{% endfor %}
-  </section>
 </div>
 {% endblock %}

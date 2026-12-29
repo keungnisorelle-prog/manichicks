@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.views import LogoutView
 from django.urls import path
 
-from core import views
+from core import espaces, views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -10,5 +10,8 @@ urlpatterns = [
     path("inscription/", views.inscription, name="inscription"),
     path("connexion/", views.connexion, name="connexion"),
     path("deconnexion/", LogoutView.as_view(next_page="accueil"), name="deconnexion"),
-    path("tableau-de-bord/", views.tableau, name="tableau"),
+    path("tableau-de-bord/", espaces.tableau, name="tableau"),
+    path("espace/<str:nom>/", espaces.espace, name="espace"),
+    path("espace/<str:nom>/<int:pk>/", espaces.espace, name="modifier"),
+    path("espace/<str:nom>/<int:pk>/supprimer/", espaces.supprimer, name="supprimer"),
 ]

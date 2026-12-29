@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manichicks</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <aside>
+    <a class="marque" href="{% url 'tableau' %}"><img src="{% static 'img/logo.png' %}" alt="">Manichicks</a>
+    <a href="{% url 'tableau' %}">Tableau de bord</a>
+    <a href="{% url 'espace' 'batiments' %}">Bâtiments</a>
+    <a href="{% url 'espace' 'bandes' %}">Bandes</a>
+    <a href="{% url 'espace' 'articles' %}">Stocks</a>
+    <a href="{% url 'espace' 'mouvements' %}">Mouvements de stock</a>
+    <a href="{% url 'espace' 'boutiques' %}">Boutiques</a>
+    <a href="{% url 'espace' 'livraisons' %}">Livraisons</a>
+    <a href="{% url 'espace' 'ventes' %}">Ventes</a>
+    <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button>Se déconnecter</button></form>
+  </aside>
+  <main>{% block contenu %}{% endblock %}</main>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

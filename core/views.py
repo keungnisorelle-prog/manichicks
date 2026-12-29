@@ -1,5 +1,4 @@
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from .forms import ConnexionForm, InscriptionForm
@@ -25,6 +24,3 @@ def connexion(request):
     return render(request, "core/compte.html", {"form": form, "creation": False})
 
 
-@login_required(login_url="connexion")   # page réservée aux personnes connectées
-def tableau(request):
-    return render(request, "core/tableau.html")

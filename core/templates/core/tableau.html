@@ -1,21 +1,18 @@
-{% load static %}
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tableau de bord | Manichicks</title>
-  <link rel="stylesheet" href="{% static 'css/compte.css' %}">
-</head>
-<body>
-  <main class="carte">
-    <img src="{% static 'img/logo.png' %}" alt="">
-    <h1>Bonjour, {{ user.first_name }} !</h1>
-    <p>Tu es connectée. Le tableau de bord arrive à la prochaine étape.</p>
-    <form method="post" action="{% url 'deconnexion' %}">
-      {% csrf_token %}
-      <button>Se déconnecter</button>
-    </form>
-  </main>
-</body>
-</html>
+{% extends "core/base.html" %}
+{% block contenu %}
+<h1>Bonjour, {{ user.first_name }} !</h1>
+<div id="direct">
+  <div class="cartes">
+    {% for titre, valeur in chiffres %}<div class="carte"><span>{{ titre }}</span><strong>{{ valeur }}</strong></div>{% endfor %}
+  </div>
+  <section class="carte">
+    <h2>Stocks sous le seuil</h2>
+    {% for a in alertes %}<p class="alerte">{{ a.nom }} : {{ a.quantite }} {{ a.unite }}</p>{% empty %}<p>Aucune alerte.</p>{% endfor %}
+  </section>
+  <section class="carte">
+    <h2>Dernières ventes</h2>
+    {% for v in ventes %}<p>{{ v.date|date:"d/m/Y" }} : {{ v.client }}, {{ v.nombre }} poulet(s), {{ v.montant }} FCFA</p>
+    {% empty %}<p>Aucune vente. <a href="{% url 'espace' 'ventes' %}">Ajouter la première</a></p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

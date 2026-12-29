@@ -1,0 +1,73 @@
+:root { --nuit:#0b4a2b; --vert:#14804a; --menthe:#7ddc8f; --paille:#ffd23f; --crete:#d93a2b; --fond:#f3f8ee; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:'Nunito Sans',sans-serif; background:var(--fond); color:var(--nuit); line-height:1.6; }
+h1,h2,.marque { font-family:'Bricolage Grotesque',sans-serif; line-height:1.1; }
+h1 { font-size:clamp(2.4rem,7vw,4.8rem); margin:0; }
+h2 { font-size:clamp(1.8rem,4vw,2.8rem); margin:0; }
+a { color:inherit; }
+header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 6vw; }
+.marque { display:flex; align-items:center; gap:10px; font-size:1.4rem; text-decoration:none; }
+.marque img { width:36px; }
+nav a { margin-left:20px; font-weight:700; }
+section { padding:56px 6vw; }
+.hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; align-items:center; }
+.heros { width:min(200px,50%); justify-self:center; animation:flotte 4s ease-in-out infinite; }
+.bouton { display:inline-block; background:var(--vert); color:#fff; padding:14px 26px; border-radius:40px; font-weight:700; text-decoration:none; transition:transform .2s; }
+.bouton:hover { transform:scale(1.06); }
+
+/* Le poulailler */
+#poulailler { background:var(--nuit); color:#fff; text-align:center; }
+.scene { max-width:560px; margin:24px auto; }
+.toit { height:90px; background:var(--crete); clip-path:polygon(50% 0,100% 100%,0 100%); }
+.mur { position:relative; height:200px; background:#fff; border-radius:0 0 16px 16px; transition:background .6s; }
+.ventilo { position:absolute; top:16px; right:20px; width:70px; height:70px; border-radius:50%;
+  background:conic-gradient(var(--vert) 0 60deg,transparent 0 120deg,var(--vert) 0 180deg,transparent 0 240deg,var(--vert) 0 300deg,transparent 0); }
+.chaud .ventilo { animation:tourne .5s linear infinite; }
+.chaud .mur { background:#ffd9c9; }
+.froid .mur { background:#d6ecff; }
+.poule { position:absolute; bottom:8px; left:8%; font-size:54px; animation:picore 2s ease-in-out infinite; }
+.p2 { left:42%; animation-delay:.6s; }
+.p3 { left:74%; font-size:38px; animation-delay:1.1s; }
+input[type=range] { display:block; width:min(560px,100%); margin:12px auto; accent-color:var(--paille); }
+#etat { font-weight:700; color:var(--paille); }
+
+/* Le parcours */
+ol { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:20px; counter-reset:etape; }
+li { border-top:5px solid var(--menthe); padding-top:12px; counter-increment:etape; opacity:0; transform:translateX(-30px); transition:.5s; }
+li b { display:block; font-size:1.3rem; }
+li b::before { content:counter(etape) ". "; }
+li.visible { opacity:1; transform:none; }
+footer { padding:24px 6vw; background:var(--paille); }
+
+@keyframes flotte { 50% { transform:translateY(-18px) rotate(2deg); } }
+@keyframes tourne { to { transform:rotate(360deg); } }
+@keyframes picore { 50% { transform:translateY(6px) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+
+/* Mise en page inspirée des sites de logiciels agricoles : claire et aérée */
+body { background:#fff; }
+header { position:sticky; top:0; z-index:9; background:#fff; align-items:center; border-bottom:1px solid #e3ecdf; }
+.petit { padding:8px 18px; }
+h1 { font-size:clamp(2.2rem,5vw,3.8rem); margin-bottom:12px; }
+h2 { text-align:center; margin-bottom:24px; }
+.clair { background:#e8f3e3; color:var(--nuit); }
+img { max-width:100%; }
+.collage { position:relative; padding-bottom:18%; }
+.collage img { width:88%; border-radius:14px; box-shadow:0 18px 40px #0b4a2b33; animation:flotte 7s ease-in-out infinite; }
+.collage img + img { position:absolute; right:0; bottom:0; width:60%; animation-delay:-3s; }
+.ruban { overflow:hidden; background:var(--nuit); color:var(--paille); padding:14px 0; white-space:nowrap; font-weight:700; }
+.ruban div { display:flex; width:max-content; animation:defile 22s linear infinite; }
+#fonctions, #faq { background:var(--fond); }
+.grille, .galerie { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+article { background:#fff; border-radius:16px; padding:22px; border-bottom:5px solid var(--menthe); }
+article h3 { margin:0; }
+#ecrans { text-align:center; }
+figure { margin:0; }
+figure img { border-radius:12px; border:1px solid #dbe6d6; transition:transform .3s; }
+figure img:hover { transform:scale(1.04); }
+details { max-width:720px; margin:0 auto 12px; background:#fff; border-radius:12px; padding:14px 20px; }
+summary { font-weight:700; cursor:pointer; }
+@keyframes defile { to { transform:translateX(-50%); } }
+@media (max-width:760px) { header nav { display:none; } }
+nav a { text-decoration:none; } nav a:hover { color:var(--vert); }

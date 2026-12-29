@@ -4,15 +4,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manichicks</title>
-  <style>
-    body { text-align: center; font-family: sans-serif; color: #0b4a2b; }
-    img { width: 180px; animation: flotte 3s ease-in-out infinite; }
-    @keyframes flotte { 50% { transform: translateY(-14px); } }
-  </style>
+  <title>Manichicks, la ferme avicole connectée</title>
+  <link rel="icon" href="{% static 'img/logo.png' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/accueil.css' %}">
 </head>
 <body>
-  <img src="{% static 'img/logo.png' %}" alt="Logo Manichicks">
-  <h1>Manichicks</h1>
+  <header>
+    <a class="marque" href="#"><img src="{% static 'img/logo.png' %}" alt="">Manichicks</a>
+    <nav><a href="#etapes">Comment ça marche</a><a href="#fonctions">Fonctionnalités</a><a href="#ecrans">Application</a><a href="#faq">FAQ</a></nav>
+    <a class="bouton petit" href="#poulailler">Voir la démo</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Gérer son élevage de poulets, l’esprit tranquille.</h1>
+        <p>Suivez le poulailler, les stocks et les ventes au même endroit, de l’achat des poussins jusqu’au client.</p>
+        <a class="bouton" href="#poulailler">Voir la démo</a> <a class="bouton clair" href="#fonctions">Découvrir</a>
+      </div>
+      <div class="collage">
+        <img src="{% static 'img/ecran1.jpg' %}" alt="Maquette du tableau de bord">
+        <img src="{% static 'img/ecran4.jpg' %}" alt="Maquette de la supervision des capteurs">
+      </div>
+    </section>
+
+    <div class="ruban" aria-hidden="true"><div>
+      <span>Poulets de chair ✦ Capteurs ✦ Alertes ✦ Stocks ✦ Boutiques ✦ Ventes ✦ FCFA ✦&nbsp;</span><span>Poulets de chair ✦ Capteurs ✦ Alertes ✦ Stocks ✦ Boutiques ✦ Ventes ✦ FCFA ✦&nbsp;</span>
+    </div></div>
+
+    <section id="etapes">
+      <h2>Trois étapes pour suivre votre ferme</h2>
+      <ol>
+        <li><b>Décrivez la ferme</b>Ajoutez vos bâtiments et vos bandes.</li>
+        <li><b>Notez et mesurez</b>Saisie quotidienne et capteurs.</li>
+        <li><b>Décidez</b>Alertes, stocks et ventes sous les yeux.</li>
+      </ol>
+    </section>
+
+    <section id="fonctions">
+      <h2>Toute la ferme dans une application</h2>
+      <div class="grille">
+        <article><h3>Élevage</h3><p>Bandes, lots, mortalité, poids et santé.</p></article>
+        <article><h3>Capteurs</h3><p>Température, humidité, gaz et alertes.</p></article>
+        <article><h3>Stocks</h3><p>Aliment, vaccins et seuils de réapprovisionnement.</p></article>
+        <article><h3>Ventes</h3><p>Boutiques, clients, recettes et invendus.</p></article>
+      </div>
+    </section>
+
+    <section id="ecrans">
+      <h2>Un aperçu de l’application</h2>
+      <p>Maquettes de l’application en cours de construction.</p>
+      <div class="galerie">
+        <figure><img src="{% static 'img/ecran2.jpg' %}" alt="Liste des bâtiments"><figcaption>Bâtiments</figcaption></figure>
+        <figure><img src="{% static 'img/ecran3.jpg' %}" alt="Gestion des stocks"><figcaption>Stocks</figcaption></figure>
+        <figure><img src="{% static 'img/ecran4.jpg' %}" alt="Supervision des capteurs"><figcaption>Capteurs</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="poulailler">
+      <h2>Faites monter la température</h2>
+      <p>Démonstration avec des valeurs simulées.</p>
+      <div class="scene">
+        <div class="toit"></div>
+        <div class="mur">
+          <div class="ventilo" aria-hidden="true"></div>
+          <span class="poule">🐔</span><span class="poule p2">🐔</span><span class="poule p3">🐤</span>
+        </div>
+      </div>
+      <label for="temp">Température : <strong id="valeur">26</strong> °C</label>
+      <input id="temp" type="range" min="10" max="42" value="26">
+      <p id="etat" aria-live="polite">Tout va bien.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Faut-il des capteurs pour commencer ?</summary><p>Non pour les stocks et les ventes, saisis à la main. Les capteurs servent à surveiller les bâtiments.</p></details>
+      <details><summary>Les mesures affichées sont-elles réelles ?</summary><p>Pas encore : ce prototype utilise des valeurs simulées.</p></details>
+    </section>
+  </main>
+
+  <footer>Manichicks, projet de Sorelle Mebou Keungni, IUT Fotso Victor de Bandjoun.</footer>
+  <script src="{% static 'js/accueil.js' %}"></script>
 </body>
 </html>

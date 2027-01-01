@@ -68,3 +68,11 @@ class Vente(Base):
     nombre = models.PositiveIntegerField("Poulets vendus")
     montant = models.PositiveIntegerField("Montant (FCFA)")
     date = models.DateField(default=timezone.localdate)
+
+
+class Mesure(models.Model):
+    batiment = models.ForeignKey(Batiment, on_delete=models.CASCADE)
+    temperature = models.FloatField()
+    humidite = models.FloatField()
+    gaz = models.PositiveIntegerField()
+    date = models.DateTimeField(default=timezone.now)

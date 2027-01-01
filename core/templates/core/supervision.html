@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block contenu %}
+<p class="fil"><a href="{% url 'tableau' %}">Accueil</a> › Surveillance connectée › Supervision IoT</p>
+<h1>Supervision IoT</h1>
+<p>Dernières mesures reçues de vos capteurs (simulés).</p>
+<div id="direct">
+{% for bloc in blocs %}
+  <section class="carte defile">
+    <h2>{{ bloc.batiment.nom }}</h2>
+    {% if bloc.derniere %}
+      {% if bloc.alerte %}<p class="pastille rouge">Alerte : plus de 35 °C sur 3 relevés</p>{% endif %}
+      <p class="pastille {% if bloc.ventiler %}orange{% else %}vert{% endif %}">{% if bloc.ventiler %}Ventilation conseillée{% else %}Conditions normales{% endif %}</p>
+      <table>
+        <tr><th>Reçue le</th><th>Température</th><th>Humidité</th><th>Gaz</th></tr>
+        {% for m in bloc.mesures %}<tr><td>{{ m.date|date:"d/m H:i:s" }}</td><td>{{ m.temperature }} °C</td><td>{{ m.humidite }} %</td><td>{{ m.gaz }}</td></tr>{% endfor %}
+      </table>
+    {% else %}
+      <p>Aucune mesure reçue pour le moment.</p>
+    {% endif %}
+    <p>Numéro du bâtiment : <code>{{ bloc.batiment.pk }}</code> — clé du capteur (secrète) : <code>{{ bloc.cle }}</code></p>
+  </section>
+{% empty %}
+  <section class="carte"><p>Ajoutez d’abord un <a href="{% url 'espace' 'batiments' %}">bâtiment</a>.</p></section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "top": 0,
+   "left": 0
+  },
+  {
+   "type": "wokwi-dht22",
+   "id": "dht",
+   "top": -110,
+   "left": -180
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "gaz",
+   "top": 100,
+   "left": -180
+  },
+  {
+   "type": "wokwi-led",
+   "id": "vent",
+   "top": -20,
+   "left": 180,
+   "attrs": {
+    "color": "blue",
+    "label": "Ventilateur"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "chauf",
+   "top": 70,
+   "left": 180,
+   "attrs": {
+    "color": "yellow",
+    "label": "Chauffage"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "alerte",
+   "top": 160,
+   "left": 180,
+   "attrs": {
+    "color": "red",
+    "label": "Alerte"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "green",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "green",
+   []
+  ],
+  [
+   "dht:VCC",
+   "esp:3V3",
+   "green",
+   []
+  ],
+  [
+   "dht:SDA",
+   "esp:15",
+   "green",
+   []
+  ],
+  [
+   "dht:GND",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "gaz:VCC",
+   "esp:3V3",
+   "green",
+   []
+  ],
+  [
+   "gaz:SIG",
+   "esp:34",
+   "green",
+   []
+  ],
+  [
+   "gaz:GND",
+   "esp:GND.1",
+   "green",
+   []
+  ],
+  [
+   "vent:A",
+   "esp:26",
+   "green",
+   []
+  ],
+  [
+   "vent:C",
+   "esp:GND.2",
+   "green",
+   []
+  ],
+  [
+   "chauf:A",
+   "esp:27",
+   "green",
+   []
+  ],
+  [
+   "chauf:C",
+   "esp:GND.2",
+   "green",
+   []
+  ],
+  [
+   "alerte:A",
+   "esp:2",
+   "green",
+   []
+  ],
+  [
+   "alerte:C",
+   "esp:GND.3",
+   "green",
+   []
+  ]
+ ]
+}

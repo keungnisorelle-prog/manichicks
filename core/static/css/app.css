@@ -45,3 +45,4 @@ td form { display:inline; }
 @keyframes entree { from { opacity:0; transform:translateY(16px); } }
 @keyframes pousse { from { transform:scaleY(0); } }
 @media (max-width:760px) { body { display:block; } aside { width:100%; } nav { display:flex; overflow-x:auto; white-space:nowrap; } nav b, nav em, .collines { display:none; } header { flex-wrap:wrap; padding:12px; } .page { padding:14px; } .banniere img { display:none; } }
+.barre { display:block; height:12px; margin-top:6px; background:#14804a; border-radius:8px; }

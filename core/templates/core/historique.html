@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block contenu %}
+<h1>Historique des mesures</h1>
+<p>Les 200 mesures les plus récentes.</p>
+<section class="carte defile">
+  <table>
+    <tr><th>Date</th><th>Bâtiment</th><th>Température</th><th>Humidité</th><th>Gaz</th></tr>
+    {% for m in mesures %}<tr data-ligne><td>{{ m.date|date:"d/m/Y H:i:s" }}</td><td>{{ m.batiment }}</td><td>{{ m.temperature }} °C</td><td>{{ m.humidite }} %</td><td>{{ m.gaz }}</td></tr>
+    {% empty %}<tr><td colspan="5">Aucune mesure reçue.</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

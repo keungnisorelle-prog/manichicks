@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block contenu %}
+<h1>Statistiques et rapports</h1>
+<p>Calculées à partir de vos données.</p>
+<section class="carte">
+  <h2>Moyennes des capteurs</h2>
+  {% if moyennes.t is None %}<p>Aucune mesure reçue.</p>
+  {% else %}<p>Température : <strong>{{ moyennes.t|floatformat:1 }} °C</strong> · Humidité : <strong>{{ moyennes.h|floatformat:1 }} %</strong> · Gaz : <strong>{{ moyennes.g|floatformat:0 }}</strong></p>{% endif %}
+</section>
+{% for titre, lignes in graphiques %}
+<section class="carte">
+  <h2>{{ titre }}</h2>
+  {% for nom, valeur, longueur in lignes %}
+    <p>{{ nom }} : <strong>{{ valeur }}</strong><span class="barre" style="width:{{ longueur }}%"></span></p>
+  {% empty %}<p>Pas encore de données.</p>{% endfor %}
+</section>
+{% endfor %}
+<section class="carte">
+  <h2>Télécharger</h2>
+  <p><a href="{% url 'export' 'ventes' %}">Ventes (CSV)</a> · <a href="{% url 'export' 'mesures' %}">Mesures (CSV)</a></p>
+</section>
+{% endblock %}

@@ -7,7 +7,8 @@ from django.forms import DateInput, modelform_factory
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Article, Bande, Batiment, Boutique, Livraison, Mouvement, Vente
+from .models import (Article, Bande, Batiment, Boutique, Depense, Equipement, Livraison,
+                     Mesure, Mouvement, Partenaire, Soin, Vente)
 
 # adresse : (titre, modèle, colonnes affichées)
 ESPACES = {
@@ -52,6 +53,19 @@ def cartes(u, nom):
     bandes = list(Bande.objects.filter(**f))
     articles = list(Article.objects.filter(**f))
     ventes = Vente.objects.filter(**f)
+    if nom == "depenses":
+        recettes, depenses = somme(ventes, "montant"), somme(Depense.objects.filter(**f), "montant")
+        return [("Recettes (FCFA)", recettes, "panier", "vert"), ("Dépenses (FCFA)", depenses, "boite", "jaune"),
+                ("Solde (FCFA)", recettes - depenses, "piles", "bleu" if recettes >= depenses else "rouge")]
+    if nom == "soins":
+        return [("Soins enregistrés", Soin.objects.filter(**f).count(), "piles", "vert")]
+    if nom == "equipements":
+        tous = Equipement.objects.filter(**f)
+        return [("Équipements", tous.count(), "boite", "vert"),
+                ("En panne ou maintenance", tous.exclude(etat="En marche").count(), "alerte", "jaune")]
+    if nom == "partenaires":
+        return [(r + "s", Partenaire.objects.filter(role=r, **f).count(), "maison", "vert")
+                for r in ("Client", "Fournisseur", "Vétérinaire")]
     if nom in ("batiments", "bandes"):
         recus = sum(b.effectif for b in bandes)
         taux = round(100 * sum(b.morts for b in bandes) / recus, 1) if recus else 0
@@ -116,6 +130,7 @@ def espace(request, nom, pk=None):
         lignes.append((o.pk, valeurs, etat(o) if nom == "articles" else None))
     entetes = [c.capitalize().replace("Capacite", "Capacité").replace("Quantite", "Quantité")
                .replace("Arrivee", "Arrivée").replace("Unite", "Unité").replace("Sens", "Type") for c in colonnes]
+    entetes = [{"Libelle": "Libellé", "Telephone": "Téléphone", "Role": "Rôle", "Etat": "État"}.get(e, e) for e in entetes]
     return render(request, "core/espace.html", {
         "titre": titre, "nom": nom, "rubrique": TEXTES[nom][0], "sous_titre": TEXTES[nom][1],
         "cartes": cartes(request.user, nom), "ouvert": bool(pk or form.errors), "form": form, "entetes": entetes, "lignes": lignes, "edition": pk})
@@ -146,3 +161,37 @@ def tableau(request):
                    ("Bandes actives", sum(b.vivants > 0 for b in bandes), "piles", "jaune"),
                    ("Stocks disponibles", niveau, "boite", "bleu")],
         "barres": barres, "total": sum(totaux), "alertes": alertes, "nb_alertes": len(alertes)})
+
+
+ESPACES.update({
+    "soins": ("Suivi sanitaire", Soin, ["date", "bande", "type", "produit"]),
+    "equipements": ("Équipements", Equipement, ["nom", "batiment", "etat"]),
+    "partenaires": ("Clients et fournisseurs", Partenaire, ["nom", "role", "telephone"]),
+    "depenses": ("Finances et bilans", Depense, ["date", "libelle", "montant"]),
+})
+TEXTES.update({
+    "soins": ("Exploitation", "Vaccinations, traitements et visites."),
+    "equipements": ("Surveillance connectée", "Vos équipements et leur état."),
+    "partenaires": ("Gestion commerciale", "Vos clients, fournisseurs et vétérinaires."),
+    "depenses": ("Pilotage", "Vos dépenses, comparées à vos recettes."),
+})
+
+
+@login_required(login_url="connexion")
+def alertes(request):
+    u = {"proprietaire": request.user}
+    liste = [("Stock", f"{a.nom} : {a.quantite} {a.unite} (seuil {a.seuil})", etat(a)[1])
+             for a in Article.objects.filter(**u) if etat(a)[1] != "vert"]
+    for b in Batiment.objects.filter(**u):
+        derniers = list(b.mesure_set.order_by("-date", "-pk")[:3])
+        if len(derniers) == 3 and all(m.temperature > 35 for m in derniers):
+            liste.append(("Température", f"{b.nom} : {derniers[0].temperature} °C", "rouge"))
+    liste += [("Équipement", f"{e.nom} ({e.batiment}) : {e.etat}", "orange")
+              for e in Equipement.objects.filter(**u).exclude(etat="En marche")]
+    return render(request, "core/alertes.html", {"alertes": liste})
+
+
+@login_required(login_url="connexion")
+def historique(request):
+    mesures = Mesure.objects.filter(batiment__proprietaire=request.user).select_related("batiment")
+    return render(request, "core/historique.html", {"mesures": mesures.order_by("-date", "-pk")[:200]})

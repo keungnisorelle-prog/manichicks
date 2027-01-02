@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+{% block contenu %}
+<h1>Alertes et incidents</h1>
+<p>Calculées à partir de vos stocks, mesures et équipements.</p>
+<div id="direct">
+<section class="carte">
+  {% for type, message, couleur in alertes %}<p data-ligne><span class="pastille {{ couleur }}">{{ type }}</span> {{ message }}</p>
+  {% empty %}<p>Aucune alerte.</p>{% endfor %}
+</section>
+</div>
+{% endblock %}

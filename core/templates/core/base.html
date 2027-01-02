@@ -16,17 +16,20 @@
       <b>Exploitation</b>
       <a href="{% url 'espace' 'batiments' %}">Bâtiments</a>
       <a href="{% url 'espace' 'bandes' %}">Bandes et lots</a>
-      <em>Suivi sanitaire</em>
+      <a href="{% url 'espace' 'soins' %}">Suivi sanitaire</a>
       <b>Surveillance connectée</b>
-      <a href="{% url 'supervision' %}">Supervision IoT</a><em>Alertes et incidents</em>
+      <a href="{% url 'supervision' %}">Supervision IoT</a><a href="{% url 'espace' 'equipements' %}">Équipements</a>
+      <a href="{% url 'alertes' %}">Alertes et incidents</a>
+      <a href="{% url 'historique' %}">Historique des mesures</a>
       <b>Gestion commerciale</b>
       <a href="{% url 'espace' 'articles' %}">Stocks et approvisionnements</a>
       <a href="{% url 'espace' 'mouvements' %}">Mouvements de stock</a>
       <a href="{% url 'espace' 'boutiques' %}">Boutiques</a>
       <a href="{% url 'espace' 'livraisons' %}">Distribution</a>
       <a href="{% url 'espace' 'ventes' %}">Ventes</a>
+      <a href="{% url 'espace' 'partenaires' %}">Clients et fournisseurs</a>
       <b>Pilotage</b>
-      <em>Finances et bilans</em><em>Statistiques et rapports</em>
+      <a href="{% url 'espace' 'depenses' %}">Finances et bilans</a><a href="{% url 'statistiques' %}">Statistiques et rapports</a>
     </nav>
     <div class="collines"></div>
   </aside>

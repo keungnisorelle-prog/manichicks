@@ -76,3 +76,31 @@ class Mesure(models.Model):
     humidite = models.FloatField()
     gaz = models.PositiveIntegerField()
     date = models.DateTimeField(default=timezone.now)
+
+
+class Soin(Base):
+    bande = models.ForeignKey(Bande, on_delete=models.CASCADE)
+    type = models.CharField(max_length=20, choices=[(x, x) for x in ("Vaccination", "Traitement", "Visite")])
+    produit = models.CharField("Produit ou observation", max_length=100)
+    date = models.DateField(default=timezone.localdate)
+
+
+class Equipement(Base):
+    nom = models.CharField(max_length=60)
+    batiment = models.ForeignKey(Batiment, on_delete=models.CASCADE, verbose_name="Bâtiment")
+    etat = models.CharField("État", max_length=20, choices=[(x, x) for x in ("En marche", "En maintenance", "Hors ligne")])
+
+
+class Partenaire(Base):
+    nom = models.CharField(max_length=60)
+    role = models.CharField("Rôle", max_length=20, choices=[(x, x) for x in ("Client", "Fournisseur", "Vétérinaire")])
+    telephone = models.CharField("Téléphone", max_length=30)
+
+
+class Depense(Base):
+    libelle = models.CharField("Libellé", max_length=100)
+    montant = models.PositiveIntegerField("Montant (FCFA)")
+    date = models.DateField(default=timezone.localdate)
+
+    def __str__(self):
+        return self.libelle
